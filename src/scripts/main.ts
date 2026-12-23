@@ -7,7 +7,14 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const press = (list: HTMLElement[], on: HTMLElement) =>
   list.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
 
-/* لودینگ: توجه، علاقه، تمایل، اقدام؛ سپس تیغه‌ها باز می‌شوند */
+/* چرخاندن منشور به وجه k */
+const flip = (prism: HTMLElement, k: number) => $$('.face', prism).forEach((f) => {
+  const on = Number(f.dataset.k) === k;
+  f.classList.toggle('out', !on && f.classList.contains('on'));
+  f.classList.toggle('on', on);
+});
+
+/* لودینگ: محمد، یاسین، شرفیه، تقدیم می‌کند؛ سپس تیغه‌ها باز می‌شوند و عنوان پژوهش پیدا می‌شود */
 const loader = $('#loader');
 if (loader) {
   const prism = $('.prism', loader)!;
@@ -16,8 +23,9 @@ if (loader) {
     if (done) return;
     done = true;
     loader.classList.add('open');
+    flip(prism, -1);
     root.classList.remove('loading');
-    await wait(900);
+    await wait(1000);
     loader.remove();
   };
   loader.addEventListener('click', open);
@@ -25,12 +33,12 @@ if (loader) {
   (async () => {
     await Promise.race([document.fonts.ready, wait(2500)]);
     loader.classList.add('ready');
-    for (let t = 1; t <= 3; t++) {
-      await wait(t === 1 ? 480 : 620);
-      if (t === 3) $$('.face-0 .load-word', loader).forEach((e) => (e.textContent = 'اقدام'));
-      prism.style.setProperty('--turn', String(t));
+    for (let k = 1; k <= 3; k++) {
+      await wait(k === 1 ? 800 : 980);
+      if (done) return;
+      flip(prism, k);
     }
-    await wait(720);
+    await wait(1100);
     open();
   })();
 }
@@ -45,7 +53,7 @@ if (hero) {
   const pause = $('#hero-pause')!;
   const show = (t: number) => {
     turn = t;
-    hero.style.setProperty('--turn', String(t));
+    flip(hero, ((t % 3) + 3) % 3);
     press(btns, btns[((t % 3) + 3) % 3]);
   };
   const setStop = (v: boolean) => {
@@ -65,7 +73,16 @@ $$('[data-open-index]').forEach((b) => b.addEventListener('click', () => index.s
 $('[data-close-index]')!.addEventListener('click', () => index.close());
 index.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
-  if (t === index || t.closest('a')) index.close();
+  const link = t.closest('a');
+  if (t === index || link) index.close();
+  /* پرش مستقیم؛ سافاری پیمایش نرم را هنگام بسته شدن فهرست نیمه‌کاره می‌گذارد */
+  const to = link?.hash && document.getElementById(link.hash.slice(1));
+  if (link && to) {
+    e.preventDefault();
+    (document.activeElement as HTMLElement | null)?.blur();
+    history.pushState(null, '', link.hash);
+    to.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
 });
 
 /* نوار پیشرفت و جای خواننده */

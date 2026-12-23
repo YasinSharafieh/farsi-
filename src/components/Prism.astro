@@ -1,13 +1,14 @@
 ---
-// بیلبورد سه‌وجهی (تری‌ویژن): هر تیغه یک منشور سه‌وجهی است و تکه‌ای از هر سه تصویر را حمل می‌کند.
-interface Props { slats?: number; faces: string[]; class?: string; id?: string }
-const { slats = 12, faces, class: cls = '', id } = Astro.props;
+// بیلبورد سه‌وجهی (تری‌ویژن): هر تیغه تکه‌ای از همهٔ تصویرها را حمل می‌کند.
+// چرخش منشور از روبه‌رو همان جمع شدن یک وجه و باز شدن وجه بعدی است؛ پس بدون سه‌بعدیِ مرورگر (که در سافاری ناپایدار است) ساخته شده.
+interface Props { slats?: number; faces: string[]; id?: string }
+const { slats = 12, faces, id } = Astro.props;
 ---
-<div class:list={['prism', cls]} id={id} style={`--n:${slats}`} aria-hidden="true">
+<div class="prism" id={id} style={`--n:${slats}`} aria-hidden="true">
   {Array.from({ length: slats }, (_, i) => (
     <div class="slat" style={`--i:${i}`}>
       {faces.map((f, k) => (
-        <div class={`face face-${k}`} style={`--k:${k}`}><div class="face-in" set:html={f} /></div>
+        <div class={`face face-${k}${k ? '' : ' on'}`} data-k={k}><div class="face-in" set:html={f} /></div>
       ))}
     </div>
   ))}

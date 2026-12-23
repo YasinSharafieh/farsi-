@@ -1,0 +1,7 @@
+---
+// یک سطر نستعلیق به‌صورت طرح برداری (خروجی scripts/fonts.py)؛ در همهٔ مرورگرها یکسان دیده می‌شود.
+import paths from '../data/verses.json';
+const { text } = Astro.props;
+const [w, d] = (paths as unknown as Record<string, [number, string]>)[text] ?? (() => { throw new Error(`طرح این سطر ساخته نشده؛ scripts/fonts.py را اجرا کنید: ${text}`); })();
+---
+<svg class="nast" viewBox={`0 -495 ${w} 690`} style={`width:${w / 300}em`} role="img" aria-label={text}><path d={d} /></svg>

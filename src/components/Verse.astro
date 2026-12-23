@@ -1,7 +1,8 @@
 ---
+import Nast from './Nast.astro';
 const { lines, poet, link } = Astro.props;
 ---
 <figure class="verse">
-  <blockquote>{lines.map((l: string) => <span>{l}</span>)}</blockquote>
+  <blockquote>{lines.map((l: string) => <Nast text={l} />)}</blockquote>
   <figcaption><b>{poet}</b><span>{link}</span></figcaption>
 </figure>

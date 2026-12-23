@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Prism from '../components/Prism.astro';
 import Skyline from '../components/Skyline.astro';
 import Verse from '../components/Verse.astro';
+import Nast from '../components/Nast.astro';
 import Head from '../components/Head.astro';
 import * as c from '../data/content';
 
@@ -11,7 +12,7 @@ const heroFaces = [
   `<div class="ad ad-how"><strong><em>چگونه گفتن</em><br>به‌اندازهٔ چه گفتن<br>مهم است.</strong></div>`,
   `<div class="ad ad-why"><strong>چرا بعضی جمله‌ها<br>در ذهن می‌مانند؟</strong></div>`,
 ];
-const loadFaces = ['توجه', 'علاقه', 'تمایل'].map((w) => `<div class="load-word">${w}</div>`);
+const loadFaces = ['محمد', 'یاسین', 'شرفیه', 'تقدیم<br>می‌کند'].map((w) => `<div class="load-word">${w}</div>`);
 const wc = (t: string) => t.split(/\s+/).filter(Boolean).length;
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 const T = Object.fromEntries(c.techniques.map((t) => [t.id, t]));
@@ -31,7 +32,7 @@ const chap = c.chapters;
   <a class="skip" href="#main">رفتن به متن</a>
 
   <header class="bar">
-    <a class="brand" href="#top">زبانِ تبلیغ</a>
+    <a class="brand" href="#top">زبان تبلیغ</a>
     <nav aria-label="فصل‌ها">
       {chap.map((ch) => <a href={`#${ch.id}`} data-chap={ch.id}>{ch.title}</a>)}
     </nav>
@@ -45,7 +46,7 @@ const chap = c.chapters;
   <dialog id="index" aria-labelledby="index-title">
     <div class="index-in">
       <div class="index-top">
-        <h2 id="index-title">فهرست پژوهش</h2>
+        <h2 id="index-title" tabindex="-1" autofocus>فهرست پژوهش</h2>
         <button type="button" data-close-index aria-label="بستن فهرست">بستن</button>
       </div>
       <div class="index-grid">
@@ -204,7 +205,7 @@ const chap = c.chapters;
                 )}
                 {t.id === 'tekrar' && (
                   <p class="slogan beat">
-                    <span>سریع<b>‌تر</b> یاد بگیر،</span> <span>ساده<b>‌تر</b> تمرین کن،</span> <span>به<b>تر</b> پیشرفت کن.</span>
+                    <span>سریع<b>‌تر</b> یاد بگیر،</span> <span>ساده<b>‌تر</b> تمرین کن،</span> <span>به&zwj;<b>&zwj;تر</b> پیشرفت کن.</span>
                   </p>
                 )}
                 {t.id === 'porsesh' && (
@@ -360,7 +361,7 @@ const chap = c.chapters;
         <div class="split"><span></span><div class="prose"><p>{c.effects.end}</p></div></div>
       </section>
       <figure class="moshk">
-        <blockquote>مشک آن است که ببوید،<br />نه آنکه عطار بگوید.</blockquote>
+        <blockquote><Nast text="مشک آن است که ببوید،" /><Nast text="نه آنکه عطار بگوید" /></blockquote>
         <figcaption>سعدی، گلستان، باب هشتم. هشداری کهن دربارهٔ فاصلهٔ ادعا و واقعیت.</figcaption>
       </figure>
       <section id="s13" class="wrap split">
