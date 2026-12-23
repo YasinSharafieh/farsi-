@@ -1,0 +1,7 @@
+---
+const { lines, poet, link } = Astro.props;
+---
+<figure class="verse">
+  <blockquote>{lines.map((l: string) => <span>{l}</span>)}</blockquote>
+  <figcaption><b>{poet}</b><span>{link}</span></figcaption>
+</figure>

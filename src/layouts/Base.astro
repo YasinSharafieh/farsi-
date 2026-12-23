@@ -1,0 +1,32 @@
+---
+import '@fontsource/lalezar/arabic-400.css';
+import '@fontsource/lalezar/latin-400.css';
+import '@fontsource-variable/vazirmatn';
+import '@fontsource/gulzar/arabic-400.css';
+import '../styles/global.css';
+import { meta } from '../data/content';
+const { title = `${meta.title} | ${meta.student}`, bodyClass = '' } = Astro.props;
+const desc = `${meta.subtitle}. پژوهش درس ${meta.course}، ${meta.university}.`;
+const og = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#17182b" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import * as c from '../data/content';
+---
+<Base title={`متن کامل | ${c.meta.title}`} bodyClass="paper-page">
+  <header class="p-bar"><a href="/">بازگشت به سایت</a><a class="btn btn-y" href="/maqale.pdf" download>دریافت PDF</a></header>
+  <main class="paper">
+    <header class="p-head">
+      <p>{c.meta.university}</p>
+      <h1>{c.meta.title}</h1>
+      <p class="p-sub">{c.meta.subtitle}</p>
+      <p class="p-meta">درس: {c.meta.course} | دانشجو: {c.meta.student} (رشتهٔ {c.meta.major})<br />استاد: {c.meta.teacher} | {c.meta.term}</p>
+    </header>
+    <section class="p-abs"><h2>چکیده</h2><p>{c.abstract}</p><p><b>کلیدواژه‌ها:</b> {c.keywords.join('، ')}.</p></section>
+    <h2>۱. مقدمه</h2>{c.intro.map((p) => <p set:html={p} />)}
+    <h2>۲. بیان مسئله</h2><p>{c.problem} پرسش محوری این پژوهش آن است که {c.question}</p>
+    <h2>۳. اهداف پژوهش</h2><p>{c.goalMain} اهداف فرعی عبارت‌اند از:</p><ol>{c.goals.map((g) => <li>{g}؛</li>)}</ol>
+    <h2>۴. روش پژوهش</h2><p>{c.method}</p>
+    <h2>۵. تبلیغات چیست؟</h2>{c.whatIs.map((p) => <p set:html={p} />)}
+    <h2>۶. مفهوم اقناع و پیوند آن با بلاغت</h2><p set:html={c.persuasion} />
+    <ul>{c.appeals.map((a) => <li><b>{a.fa} ({a.role}):</b> {a.desc}؛ «{a.ex}».</li>)}</ul><p>{c.persuasionEnd}</p>
+    <h2>۷. مهم‌ترین شگردهای زبانی و ادبی در تبلیغات</h2>
+    {c.techniques.map((t) => (
+      <section>
+        <h3>{t.no}. {t.title}</h3>
+        <p class="p-slogan">{t.slogans.map((s) => <span>«{s}»</span>)}</p>
+        {t.paras.map((p) => <p set:html={p} />)}
+        <p class="p-verse">نمونهٔ کهن: «{t.verse.join(' / ')}» ({t.poet}).</p>
+      </section>
+    ))}
+    <h2>۸. ساختار جمله، ایجاز و آهنگ کلام</h2><p set:html={c.structure.before} /><p>{c.structure.after}</p>
+    <h2>۹. تحلیل نمونه‌های واقعی و آموزشی</h2>
+    {[['الف) نمونه‌های واقعی از تبلیغات ایران', c.samples.filter((s) => s.real)], ['ب) نمونه‌های آموزشی', c.samples.filter((s) => !s.real)]].map(([h, list]: any) => (
+      <><h3>{h}</h3><ol>{list.map((s: c.Sample) => <li><b>«<Fragment set:html={s.html.replace(/<\/?mark>/g, '')} />»</b>{s.real && ` (${s.real})`}<br />شگرد: {s.device}. {s.text}</li>)}</ol></>
+    ))}
+    <h2>۱۰. مقایسهٔ شگردها از نظر کارکرد</h2>
+    <table><thead><tr>{c.tableHead.map((h) => <th>{h}</th>)}</tr></thead><tbody>{c.tableRows.map((r) => <tr>{r.map((d) => <td>{d}</td>)}</tr>)}</tbody></table>
+    {c.freqText.map((p) => <p set:html={p} />)}
+    <table class="p-freq"><thead><tr><th>شیوه</th><th>سهم (درصد)</th></tr></thead><tbody>{c.freq.map(([l, , f]) => <tr><td>{l}</td><td>{f}</td></tr>)}</tbody></table>
+    <p class="p-note">منبع داده‌ها: قایدی، ۱۳۹۰. برخی شیوه‌ها برای خوانایی نیامده‌اند.</p>
+    <h2>۱۱. زبان تبلیغات، فرهنگ و جامعه</h2>{c.culture.map((p) => <p set:html={p} />)}
+    <h2>۱۲. پیامدهای مثبت و منفی</h2><p>{c.effects.lead} {c.effects.good} اما {c.effects.bad}</p><p>{c.effects.end} سعدی قرن‌ها پیش همین هشدار را در یک جمله گنجانده است: «مشک آن است که ببوید، نه آن‌که عطار بگوید» (گلستان، باب هشتم).</p>
+    <h2>۱۳. بحث و بررسی</h2>{c.discussion.map((p) => <p>{p}</p>)}
+    <h2>۱۴. نتیجه‌گیری</h2><p>{c.conclusionLead}</p><ol>{c.conclusions.map(([, p]) => <li>{p}</li>)}</ol>
+    <h2>۱۵. منابع و مآخذ</h2>
+    <h3>کتاب‌ها و مقاله‌های فارسی</h3><ul class="p-refs">{c.refsFa.map((r) => <li set:html={r} />)}</ul>
+    <h3>پایگاه‌های اینترنتی</h3><ul class="p-refs">{c.refsWeb.map((r) => <li set:html={r} />)}</ul>
+    <h3>منابع لاتین</h3><ul class="p-refs" dir="ltr" lang="en">{c.refsEn.map((r) => <li set:html={r} />)}</ul>
+  </main>
+</Base>

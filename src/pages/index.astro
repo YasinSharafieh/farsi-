@@ -1,0 +1,399 @@
+---
+import Base from '../layouts/Base.astro';
+import Prism from '../components/Prism.astro';
+import Skyline from '../components/Skyline.astro';
+import Verse from '../components/Verse.astro';
+import Head from '../components/Head.astro';
+import * as c from '../data/content';
+
+const heroFaces = [
+  `<div class="ad ad-title"><strong><small>بررسی</small>شگردهای زبانی<br>و فنون اقناع<br>در تبلیغات</strong><b>؟!</b></div>`,
+  `<div class="ad ad-how"><strong><em>چگونه گفتن</em><br>به‌اندازهٔ چه گفتن<br>مهم است.</strong></div>`,
+  `<div class="ad ad-why"><strong>چرا بعضی جمله‌ها<br>در ذهن می‌مانند؟</strong></div>`,
+];
+const loadFaces = ['توجه', 'علاقه', 'تمایل'].map((w) => `<div class="load-word">${w}</div>`);
+const wc = (t: string) => t.split(/\s+/).filter(Boolean).length;
+const fa = (n: number | string) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+const T = Object.fromEntries(c.techniques.map((t) => [t.id, t]));
+const wide = new Set(['tekrar', 'porsesh']);
+const chap = c.chapters;
+---
+<Base>
+  <div id="loader" aria-hidden="true"><Prism slats={8} faces={loadFaces} /></div>
+  <script is:inline>
+    (function () {
+      var l = document.getElementById('loader');
+      var skip = location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { skip = skip || sessionStorage.getItem('seen'); sessionStorage.setItem('seen', '1'); } catch (e) {}
+      if (skip) l.remove(); else document.documentElement.classList.add('loading');
+    })();
+  </script>
+  <a class="skip" href="#main">رفتن به متن</a>
+
+  <header class="bar">
+    <a class="brand" href="#top">زبانِ تبلیغ</a>
+    <nav aria-label="فصل‌ها">
+      {chap.map((ch) => <a href={`#${ch.id}`} data-chap={ch.id}>{ch.title}</a>)}
+    </nav>
+    <a class="bar-full" href="/matn">متن کامل</a>
+    <button class="btn-index" type="button" data-open-index>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h10" /></svg>فهرست
+    </button>
+    <i class="progress" aria-hidden="true"></i>
+  </header>
+
+  <dialog id="index" aria-labelledby="index-title">
+    <div class="index-in">
+      <div class="index-top">
+        <h2 id="index-title">فهرست پژوهش</h2>
+        <button type="button" data-close-index aria-label="بستن فهرست">بستن</button>
+      </div>
+      <div class="index-grid">
+        {chap.map((ch) => (
+          <section>
+            <h3><a href={`#${ch.id}`}>{ch.title}</a></h3>
+            <ul>
+              {ch.items.map((it) => <li><a href={`#${it.id}`}><span>{it.no || '•'}</span>{it.title}</a></li>)}
+            </ul>
+          </section>
+        ))}
+        <section class="index-extra">
+          <h3>خروجی‌ها</h3>
+          <ul>
+            <li><a href="/matn"><span>•</span>متن کامل در یک صفحه</a></li>
+            <li><a href="/maqale.pdf" download><span>•</span>دریافت PDF مقاله</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="hero" id="top">
+    <h1 class="sr">{c.meta.title}</h1>
+    <div class="sky"><Skyline />
+    <div class="board">
+      <div class="lamps" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div class="board-frame"><Prism id="hero-prism" slats={14} faces={heroFaces} /></div>
+      <div class="board-legs" aria-hidden="true"><i /><i /></div>
+      <div class="board-ctl" role="group" aria-label="چرخاندن بیلبورد">
+        {['عنوان پژوهش', 'ایدهٔ اصلی', 'پرسش آغازین'].map((l, i) => (
+          <button type="button" data-face={i} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>
+        ))}
+        <button type="button" id="hero-pause" aria-pressed="false">توقف چرخش</button>
+      </div>
+    </div>
+    </div>
+    <div class="street">
+      <div class="street-in">
+        <p class="sub">{c.meta.subtitle}</p>
+        <dl class="who">
+          <div><dt>دانشجو</dt><dd>{c.meta.student}، {c.meta.major}</dd></div>
+          <div><dt>استاد</dt><dd>{c.meta.teacher}</dd></div>
+          <div><dt>درس</dt><dd>{c.meta.course}، {c.meta.university}، {c.meta.term}</dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn btn-y" href="#chekide">شروع مطالعه</a>
+          <button class="btn btn-o" type="button" data-open-index>دیدن فهرست</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- فصل اول -->
+    <div class="chapter" id="aghaz" data-ch>
+      <section id="chekide" class="abstract wrap">
+        <h2>چکیده</h2>
+        <p>{c.abstract}</p>
+        <ul class="keys" aria-label="کلیدواژه‌ها">{c.keywords.map((k) => <li>{k}</li>)}</ul>
+      </section>
+
+      <nav class="map wrap" aria-label="نقشهٔ پژوهش">
+        {chap.map((ch) => (
+          <a href={`#${ch.id === 'aghaz' ? 's1' : ch.id}`}>
+            <strong>{ch.title}</strong><span>{ch.line}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section id="s1" class="wrap split">
+        <Head no="۱" title="مقدمه" />
+        <div class="prose">
+          {c.intro.map((p) => <p set:html={p} />)}
+          <figure class="jak">
+            <figcaption>شش نقش زبان نزد یاکوبسن؛ تبلیغات بر نقش <b>ترغیبی</b> تکیه دارد</figcaption>
+            <ul>{c.jakobson.map(([a, b]) => <li class:list={{ on: a === 'ترغیبی' }}><strong>{a}</strong><span>{b}</span></li>)}</ul>
+          </figure>
+        </div>
+      </section>
+
+      <section id="s2" class="problem">
+        <div class="wrap">
+          <Head no="۲" title="بیان مسئله" />
+          <p class="problem-t">{c.problem}</p>
+          <p class="problem-q"><span>پرسش محوری پژوهش</span>{c.question}</p>
+        </div>
+      </section>
+
+      <section id="s3" class="wrap split">
+        <Head no="۳" title="اهداف پژوهش" />
+        <div class="prose">
+          <p class="lead">{c.goalMain}</p>
+          <p>اهداف فرعی عبارت‌اند از:</p>
+          <ol class="goals">{c.goals.map((g) => <li>{g}</li>)}</ol>
+        </div>
+      </section>
+
+      <section id="s4" class="wrap split">
+        <Head no="۴" title="روش پژوهش" />
+        <div class="prose"><p>{c.method}</p></div>
+      </section>
+    </div>
+
+    <!-- فصل دوم -->
+    <div class="chapter" id="mabani" data-ch>
+      <div class="opener op-red"><div class="wrap"><h2>مبانی</h2><p>{chap[1].line}</p></div></div>
+      <section id="s5" class="wrap split">
+        <Head no="۵" title="تبلیغات چیست؟" />
+        <div class="prose">
+          <p set:html={c.whatIs[0]} />
+          <ol class="aida">{c.aida.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}</ol>
+          <p set:html={c.whatIs[1]} />
+        </div>
+      </section>
+      <section id="s6" class="wrap">
+        <div class="split">
+          <Head no="۶" title="مفهوم اقناع و پیوند آن با بلاغت" />
+          <div class="prose"><p set:html={c.persuasion} /></div>
+        </div>
+        <ul class="appeals">
+          {c.appeals.map((a) => (
+            <li><h4>{a.fa}</h4><b>{a.role}</b><p>{a.desc}</p><q>{a.ex}</q></li>
+          ))}
+        </ul>
+        <div class="split"><span></span><div class="prose"><p>{c.persuasionEnd}</p></div></div>
+      </section>
+    </div>
+
+    <!-- فصل سوم -->
+    <div class="chapter" id="shegerd" data-ch>
+      <div class="opener op-ink"><div class="wrap"><h2>شگردها</h2><p>{chap[2].line}</p></div></div>
+      <section id="s7">
+        <div class="wrap s7-intro">
+          <Head no="۷" title="مهم‌ترین شگردهای زبانی و ادبی در تبلیغات" />
+          <p>هر شگرد یک پوستر دارد و زیر هر پوستر بیتی یا سخنی کهن آمده که همان شگرد را قرن‌ها پیش به کار برده است.</p>
+        </div>
+        <nav class="tech-nav" aria-label="هفت شگرد">
+          <div>{c.techniques.map((t) => <a href={`#${t.id}`}>{t.short}</a>)}</div>
+        </nav>
+
+        {c.techniques.map((t) => (
+          <article id={t.id} class:list={['tech', `t-${t.id}`, { 'tech-wide': wide.has(t.id) }]} data-tech>
+            <div class="wrap tech-in">
+              <div class="demo">
+                {t.id === 'vazhe' && (
+                  <div class="d-vazhe" data-swap>
+                    <p class="slogan" aria-live="polite">انتخابی <span class="slot" data-slot>خوب</span> برای خانواده</p>
+                    <div class="chips" role="group" aria-label="واژه را عوض کنید">
+                      {[['خوب', 'خنثی: چیزی را وعده نمی‌دهد و تصویری نمی‌سازد.'], ['هوشمندانه', 'خریدار را آدمی خردمند نشان می‌دهد.'], ['مطمئن', 'ترس از اشتباه را کم می‌کند.'], ['بی‌نظیر', 'محصول را از رقیبان جدا می‌کند.']].map(([w, d], i) => (
+                        <button type="button" data-w={w} data-d={d} aria-pressed={i === 0 ? 'true' : 'false'}>{w}</button>
+                      ))}
+                    </div>
+                    <p class="note" data-note>خنثی: چیزی را وعده نمی‌دهد و تصویری نمی‌سازد.</p>
+                  </div>
+                )}
+                {t.id === 'tekrar' && (
+                  <p class="slogan beat">
+                    <span>سریع<b>‌تر</b> یاد بگیر،</span> <span>ساده<b>‌تر</b> تمرین کن،</span> <span>به<b>تر</b> پیشرفت کن.</span>
+                  </p>
+                )}
+                {t.id === 'porsesh' && (
+                  <p class="slogan ask"><span>چرا کارهای روزمره را سخت انجام دهیم</span><i aria-hidden="true">؟</i><span class="sr">؟</span></p>
+                )}
+                {t.id === 'amr' && (
+                  <div class="d-amr">
+                    <button type="button" class="big-btn" data-amr aria-describedby="amr-note">امروز<br />شروع کن</button>
+                    <p class="note" id="amr-note" aria-live="polite" data-amr-note>این فقط یک دکمه است…</p>
+                    <p class="also">{t.slogans.slice(1).map((s) => <span>«{s}»</span>)}</p>
+                  </div>
+                )}
+                {t.id === 'eghragh' && (
+                  <div class="d-eghragh">
+                    <p class="slogan" data-ex-out>سرعتی فراتر از تصور!</p>
+                    <label for="ex">درجهٔ اغراق را تغییر دهید</label>
+                    <input id="ex" type="range" min="0" max="3" step="1" value="2" />
+                    <div class="ex-scale" aria-hidden="true"><span>واقعیت</span><span>ستایش</span><span>مبالغهٔ ذوقی</span><span>گمراه‌کننده</span></div>
+                    <p class="note" data-ex-note aria-live="polite">مبالغهٔ ذوقی: همه می‌دانند تصویر است، نه آمار.</p>
+                  </div>
+                )}
+                {t.id === 'esteare' && (
+                  <div class="d-key">
+                    <svg viewBox="0 0 520 190" aria-hidden="true"><path fill-rule="evenodd" d="M425 10a85 85 0 1 0 0 170 85 85 0 0 0 0-170Zm0 50a35 35 0 1 1 0 70 35 35 0 0 1 0-70Z" /><path d="M20 78h330v34H148v44h-30v-26H92v36H60v-54H20z" /></svg>
+                    <p class="slogan">کلید موفقیت<br />در دستان توست</p>
+                    <dl><div><dt>آنچه می‌بینیم</dt><dd>در، قفل، کلید</dd></div><div><dt>آنچه می‌فهمیم</dt><dd>موفقیت دست‌یافتنی است</dd></div></dl>
+                    <p class="also"><span>«{t.slogans[1]}»</span></p>
+                  </div>
+                )}
+                {t.id === 'atefi' && (
+                  <div class="d-atefi" data-swap>
+                    <p class="slogan" aria-live="polite">آرامش <span class="slot" data-slot>مشتریان</span>،<br />آرزوی ماست</p>
+                    <div class="chips" role="group" aria-label="مخاطب را عوض کنید">
+                      {[['مشتریان', 'سوم‌شخص: از کسی دیگر حرف می‌زند.'], ['شما', 'محترمانه: روی سخن با خود مخاطب است.'], ['تو', 'صمیمی: مثل دوستی که کنارت نشسته.'], ['خانواده‌ات', 'عاطفی: عزیزان مخاطب را به میان می‌آورد.']].map(([w, d], i) => (
+                        <button type="button" data-w={w} data-d={d} aria-pressed={i === 0 ? 'true' : 'false'}>{w}</button>
+                      ))}
+                    </div>
+                    <p class="note" data-note>سوم‌شخص: از کسی دیگر حرف می‌زند.</p>
+                    <p class="also"><span>«{t.slogans[0]}»</span></p>
+                  </div>
+                )}
+              </div>
+              <div class="tech-text">
+                <p class="field"><span>{t.no}</span>{t.field}</p>
+                <h4>{t.title}</h4>
+                {t.paras.map((p) => <p set:html={p} />)}
+              </div>
+              <Verse lines={t.verse} poet={t.poet} link={t.link} />
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="s8" class="wrap ijaz">
+        <div class="split">
+          <Head no="۸" title="ساختار جمله، ایجاز و آهنگ کلام" />
+          <div class="prose"><p set:html={c.structure.before} /></div>
+        </div>
+        <div class="press" data-press data-stage="0">
+          <div class="press-top">
+            <div class="chips" role="group" aria-label="مرحله‌های کوتاه‌سازی">
+              {c.structure.stages.map((s, i) => <button type="button" data-st={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>)}
+            </div>
+            <p class="count"><b data-count>{fa(wc(c.structure.stages[0].text))}</b> واژه</p>
+          </div>
+          <div class="press-body" aria-live="polite">
+            {c.structure.stages.map((s, i) => (
+              <div class="stage" data-n={fa(wc(s.text))} hidden={i !== 0}><p>{s.text}</p><span>{s.note}</span></div>
+            ))}
+          </div>
+        </div>
+        <div class="split"><span></span><div class="prose"><p>{c.structure.after}</p></div></div>
+      </section>
+    </div>
+
+    <!-- فصل چهارم -->
+    <div class="chapter" id="tahlil" data-ch>
+      <div class="opener op-teal"><div class="wrap"><h2>تحلیل</h2><p>{chap[3].line}</p></div></div>
+      <section id="s9" class="wrap">
+        <div class="s9-top">
+          <Head no="۹" title="تحلیل نمونه‌های واقعی و آموزشی" />
+          <div class="chips" role="group" aria-label="صافی نمونه‌ها" data-filter>
+            <button type="button" data-f="all" aria-pressed="true">همه</button>
+            <button type="button" data-f="real" aria-pressed="false">شعارهای واقعی</button>
+            <button type="button" data-f="edu" aria-pressed="false">نمونه‌های آموزشی</button>
+          </div>
+        </div>
+        <p class="hint">بخش‌های <mark>نشان‌دار</mark> هر شعار همان جایی است که شگرد رخ می‌دهد.</p>
+        <ul class="samples">
+          {c.samples.map((s) => (
+            <li class:list={[s.real ? 'real' : 'edu']} data-k={s.real ? 'real' : 'edu'}>
+              <p class="s-ad" set:html={s.html} />
+              <div>
+                <p class="s-dev">{s.device}{s.real && <span>{s.real}</span>}</p>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="s10" class="wrap">
+        <Head no="۱۰" title="مقایسهٔ شگردها از نظر کارکرد" />
+        <table class="cmp">
+          <thead><tr>{c.tableHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {c.tableRows.map((r) => (
+              <tr><th scope="row">{r[0]}</th>{r.slice(1).map((d, i) => <td data-l={c.tableHead[i + 1]}>{d}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="freq">
+          <div class="prose">{c.freqText.map((p) => <p set:html={p} />)}</div>
+          <figure>
+            <figcaption>سهم هر شیوه در آگهی‌های مطبوعات فارسی (درصد)<small>منبع: قایدی، ۱۳۹۰. برخی شیوه‌ها برای خوانایی نیامده‌اند.</small></figcaption>
+            <ul>
+              {c.freq.map(([l, v, f]) => (
+                <li><span>{l}</span><i><b style={`--v:${v / 18.5}`} /></i><em>{f}</em></li>
+              ))}
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section id="azmoon" class="quiz" aria-labelledby="quiz-h">
+        <div class="wrap">
+          <div class="quiz-side">
+            <h3 id="quiz-h">شگرد را پیدا کنید</h3>
+            <p>شش شعار ساختگی، شش پرسش. حالا نوبت شماست که پشت جمله‌ها را ببینید.</p>
+            <p class="q-score"><b data-score>۰</b> از ۶</p>
+          </div>
+          <div class="quiz-card" data-quiz={JSON.stringify(c.quiz)}><p>برای شرکت در آزمون، جاوااسکریپت مرورگر باید فعال باشد.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- فصل پنجم -->
+    <div class="chapter" id="jambandi" data-ch>
+      <div class="opener op-yellow"><div class="wrap"><h2>جمع‌بندی</h2><p>{chap[4].line}</p></div></div>
+      <section id="s11" class="wrap split">
+        <Head no="۱۱" title="زبان تبلیغات، فرهنگ و جامعه" />
+        <div class="prose">{c.culture.map((p) => <p set:html={p} />)}</div>
+      </section>
+      <section id="s12" class="wrap">
+        <div class="split">
+          <Head no="۱۲" title="پیامدهای مثبت و منفی" />
+          <div class="prose"><p class="lead">{c.effects.lead}</p></div>
+        </div>
+        <div class="effects">
+          <div class="good"><h4>در خدمت آگاهی</h4><p>{c.effects.good}</p></div>
+          <div class="bad"><h4>در خدمت فریب</h4><p>{c.effects.bad}</p></div>
+        </div>
+        <div class="split"><span></span><div class="prose"><p>{c.effects.end}</p></div></div>
+      </section>
+      <figure class="moshk">
+        <blockquote>مشک آن است که ببوید،<br />نه آن‌که عطار بگوید.</blockquote>
+        <figcaption>سعدی، گلستان، باب هشتم. هشداری کهن دربارهٔ فاصلهٔ ادعا و واقعیت.</figcaption>
+      </figure>
+      <section id="s13" class="wrap split">
+        <Head no="۱۳" title="بحث و بررسی" />
+        <div class="prose">{c.discussion.map((p) => <p>{p}</p>)}</div>
+      </section>
+      <section id="s14" class="wrap">
+        <div class="split">
+          <Head no="۱۴" title="نتیجه‌گیری" />
+          <div class="prose"><p>{c.conclusionLead}</p></div>
+        </div>
+        <ol class="concl">{c.conclusions.map(([h, p]) => <li><h4>{h}</h4><p>{p}</p></li>)}</ol>
+      </section>
+      <section id="s15" class="wrap split">
+        <Head no="۱۵" title="منابع و مآخذ" />
+        <div class="refs">
+          <h4>کتاب‌ها و مقاله‌های فارسی</h4><ul>{c.refsFa.map((r) => <li set:html={r} />)}</ul>
+          <h4>پایگاه‌های اینترنتی</h4><ul>{c.refsWeb.map((r) => <li set:html={r} />)}</ul>
+          <h4>منابع لاتین</h4><ul dir="ltr" lang="en">{c.refsEn.map((r) => <li set:html={r} />)}</ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-ask">حالا که شگردها را می‌شناسید،<br />تبلیغ بعدی را چطور می‌خوانید؟</p>
+      <div class="cta">
+        <a class="btn btn-y" href="/maqale.pdf" download>دریافت PDF مقاله</a>
+        <a class="btn btn-o" href="/matn">متن کامل در یک صفحه</a>
+      </div>
+      <p class="foot-meta">{c.meta.student} · {c.meta.course} · {c.meta.university} · {c.meta.term}</p>
+    </div>
+  </footer>
+  <script>import '../scripts/main.ts';</script>
+</Base>

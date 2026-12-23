@@ -1,0 +1,14 @@
+---
+// بیلبورد سه‌وجهی (تری‌ویژن): هر تیغه یک منشور سه‌وجهی است و تکه‌ای از هر سه تصویر را حمل می‌کند.
+interface Props { slats?: number; faces: string[]; class?: string; id?: string }
+const { slats = 12, faces, class: cls = '', id } = Astro.props;
+---
+<div class:list={['prism', cls]} id={id} style={`--n:${slats}`} aria-hidden="true">
+  {Array.from({ length: slats }, (_, i) => (
+    <div class="slat" style={`--i:${i}`}>
+      {faces.map((f, k) => (
+        <div class={`face face-${k}`} style={`--k:${k}`}><div class="face-in" set:html={f} /></div>
+      ))}
+    </div>
+  ))}
+</div>

@@ -1,0 +1,7 @@
+---
+const { no, title } = Astro.props;
+---
+<header class="sec-head">
+  {no && <span class="sec-no" aria-hidden="true">{no}</span>}
+  <h3>{title}</h3>
+</header>

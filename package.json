@@ -1,0 +1,21 @@
+{
+  "name": "zaban-tabligh",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "pdf": "python3 scripts/pdf.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@fontsource/gulzar": "^5.3.1",
+    "@fontsource/lalezar": "^5.3.1",
+    "astro": "^7.5.3"
+  }
+}
