@@ -89,7 +89,7 @@ const chap = c.chapters;
         <dl class="who">
           <div><dt>دانشجو</dt><dd>{c.meta.student}، {c.meta.major}</dd></div>
           <div><dt>استاد</dt><dd>{c.meta.teacher}</dd></div>
-          <div><dt>درس</dt><dd>{c.meta.course}، {c.meta.university}، {c.meta.term}</dd></div>
+          <div><dt>درس</dt><dd>{c.meta.course}، {c.meta.university}، <span class="nb">{c.meta.term}</span></dd></div>
         </dl>
         <div class="cta">
           <a class="btn btn-y" href="#chekide">شروع مطالعه</a>
@@ -265,7 +265,7 @@ const chap = c.chapters;
         </div>
         <div class="press" data-press data-stage="0">
           <div class="press-top">
-            <div class="chips" role="group" aria-label="مرحله‌های کوتاه‌سازی">
+            <div class="chips chips-3" role="group" aria-label="مرحله‌های کوتاه‌سازی">
               {c.structure.stages.map((s, i) => <button type="button" data-st={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>)}
             </div>
             <p class="count"><b data-count>{fa(wc(c.structure.stages[0].text))}</b> واژه</p>
@@ -286,7 +286,7 @@ const chap = c.chapters;
       <section id="s9" class="wrap">
         <div class="s9-top">
           <Head no="۹" title="تحلیل نمونه‌های واقعی و آموزشی" />
-          <div class="chips" role="group" aria-label="صافی نمونه‌ها" data-filter>
+          <div class="chips chips-f" role="group" aria-label="صافی نمونه‌ها" data-filter>
             <button type="button" data-f="all" aria-pressed="true">همه</button>
             <button type="button" data-f="real" aria-pressed="false">شعارهای واقعی</button>
             <button type="button" data-f="edu" aria-pressed="false">نمونه‌های آموزشی</button>
@@ -360,7 +360,7 @@ const chap = c.chapters;
         <div class="split"><span></span><div class="prose"><p>{c.effects.end}</p></div></div>
       </section>
       <figure class="moshk">
-        <blockquote>مشک آن است که ببوید،<br />نه آن‌که عطار بگوید.</blockquote>
+        <blockquote>مشک آن است که ببوید،<br />نه آنکه عطار بگوید.</blockquote>
         <figcaption>سعدی، گلستان، باب هشتم. هشداری کهن دربارهٔ فاصلهٔ ادعا و واقعیت.</figcaption>
       </figure>
       <section id="s13" class="wrap split">
@@ -392,7 +392,7 @@ const chap = c.chapters;
         <a class="btn btn-y" href="/maqale.pdf" download>دریافت PDF مقاله</a>
         <a class="btn btn-o" href="/matn">متن کامل در یک صفحه</a>
       </div>
-      <p class="foot-meta">{c.meta.student} · {c.meta.course} · {c.meta.university} · {c.meta.term}</p>
+      <p class="foot-meta">{c.meta.student} · {c.meta.course} · {c.meta.university} · <span class="nb">{c.meta.term}</span></p>
     </div>
   </footer>
   <script>import '../scripts/main.ts';</script>

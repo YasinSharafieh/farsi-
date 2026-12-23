@@ -189,11 +189,15 @@ if (card) {
         nx.onclick = () => { i++; i < qs.length ? draw() : end(); };
         why.append(nx);
         nx.focus({ preventScroll: true });
+        why.scrollIntoView({ block: 'nearest' });
       };
       opts.append(b);
     });
     card.append(el('p', 'q-no', `شعار ${fa(i + 1)} از ${fa(qs.length)}`), h, el('p', 'q-q', q.q), opts, why);
-    if (focus) h.focus({ preventScroll: true });
+    if (focus) {
+      h.focus({ preventScroll: true });
+      if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: 'start' });
+    }
   };
   const end = () => {
     const msg = score === qs.length ? 'هیچ تبلیغی از زیر نگاه شما در نمی‌رود.' : score >= 4 ? 'چشم تیزی برای شگردها دارید.' : 'یک بار دیگر پوسترهای فصل شگردها را ببینید.';
