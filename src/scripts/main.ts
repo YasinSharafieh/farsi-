@@ -14,7 +14,7 @@ const flip = (prism: HTMLElement, k: number) => $$('.face', prism).forEach((f) =
   f.classList.toggle('on', on);
 });
 
-/* لودینگ: محمد، یاسین، شرفیه، تقدیم می‌کند؛ سپس تیغه‌ها باز می‌شوند و عنوان پژوهش پیدا می‌شود */
+/* لودینگ: «محمد یاسین شرفیه شما را به دیدن این سایت دعوت می‌کند»؛ سپس تیغه‌ها باز می‌شوند و عنوان پژوهش پیدا می‌شود */
 const loader = $('#loader');
 if (loader) {
   const prism = $('.prism', loader)!;
@@ -33,8 +33,8 @@ if (loader) {
   (async () => {
     await Promise.race([document.fonts.ready, wait(2500)]);
     loader.classList.add('ready');
-    for (let k = 1; k <= 3; k++) {
-      await wait(k === 1 ? 800 : 980);
+    for (let k = 1; k <= 4; k++) {
+      await wait(k === 1 ? 800 : k === 4 ? 1350 : 950);
       if (done) return;
       flip(prism, k);
     }
@@ -64,7 +64,12 @@ if (hero) {
   btns.forEach((b, i) => b.addEventListener('click', () => { setStop(true); show(turn + ((i - (turn % 3) + 3) % 3)); }));
   pause.addEventListener('click', () => setStop(!stopped));
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
-  setInterval(() => { if (!stopped && visible && !document.hidden && !root.classList.contains('loading')) show(turn + 1); }, 6500);
+  /* شمارش از پایان لودینگ آغاز می‌شود تا عنوان پژوهش فرصت دیده شدن داشته باشد */
+  let idle = 0;
+  setInterval(() => {
+    if (stopped || !visible || document.hidden || root.classList.contains('loading')) { idle = 0; return; }
+    if (++idle >= 13) { idle = 0; show(turn + 1); }
+  }, 500);
 }
 
 /* فهرست */

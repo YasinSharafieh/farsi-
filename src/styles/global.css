@@ -64,16 +64,17 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .face-in { position: absolute; top: 0; height: 100%; width: 100cqw; left: calc(var(--i) * var(--w) * -1); direction: rtl; }
 
 /* ---------- لودینگ ---------- */
-#loader { position: fixed; inset: 0; z-index: 100; display: none; background: var(--ink); cursor: pointer; animation: failsafe 0s 9s forwards; }
+#loader { position: fixed; inset: 0; z-index: 100; display: none; background: var(--ink); cursor: pointer; animation: failsafe 0s 12s forwards; }
 .js #loader { display: block; }
 @keyframes failsafe { to { visibility: hidden; } }
 .load-word { height: 100%; display: grid; place-items: center; text-align: center; font: 400 clamp(6.5rem, 34vw, 27rem)/1 var(--display); opacity: 0; transition: opacity .2s; }
 #loader.ready .load-word { opacity: 1; }
-#loader .face-3 .load-word { font-size: clamp(5.4rem, 24vw, 17rem); line-height: 1.15; align-content: center; }
+#loader :is(.face-3, .face-4) .load-word { font-size: clamp(4rem, min(24vw, 25vh), 17rem); line-height: 1.15; align-content: center; }
 #loader .face-0 { background: var(--yellow); color: var(--ink); }
 #loader .face-1 { background: var(--red); color: var(--white); }
 #loader .face-2 { background: var(--teal); color: var(--white); }
-#loader .face-3 { background: var(--ink); color: var(--yellow); }
+#loader .face-3 { background: var(--blue); color: var(--white); }
+#loader .face-4 { background: var(--ink); color: var(--yellow); }
 #loader .prism { --t: .46s; --gap: 16ms; }
 #loader.open { background: none; pointer-events: none; }
 #loader.open .prism { --t: .6s; --gap: 40ms; }
