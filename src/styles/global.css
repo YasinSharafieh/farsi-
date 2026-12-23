@@ -67,15 +67,19 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 #loader { position: fixed; inset: 0; z-index: 100; display: none; background: var(--ink); cursor: pointer; animation: failsafe 0s 12s forwards; }
 .js #loader { display: block; }
 @keyframes failsafe { to { visibility: hidden; } }
-.load-word { height: 100%; display: grid; place-items: center; text-align: center; font: 400 clamp(6.5rem, 34vw, 27rem)/1 var(--display); opacity: 0; transition: opacity .2s; }
+.load-word { height: 100%; display: grid; place-items: center; text-align: center; font: 400 min(31vw, 25vh)/1.12 var(--display); opacity: 0; transition: opacity .2s; }
+.load-word :is(span, em) { display: block; white-space: nowrap; font-style: normal; }
+.load-word em { color: var(--yellow); }
 #loader.ready .load-word { opacity: 1; }
-#loader :is(.face-3, .face-4) .load-word { font-size: clamp(4rem, min(24vw, 25vh), 17rem); line-height: 1.15; align-content: center; }
+#loader .face-1 .load-word { font-size: min(19.5vw, 19vh); line-height: 1.25; }
+@media (min-aspect-ratio: 1/1) {
+  .load-word { font-size: 12.6vw; }
+  .load-word span { display: inline; }
+  #loader .face-1 .load-word { font-size: 9.6vw; line-height: 1.4; }
+}
 #loader .face-0 { background: var(--yellow); color: var(--ink); }
-#loader .face-1 { background: var(--red); color: var(--white); }
-#loader .face-2 { background: var(--teal); color: var(--white); }
-#loader .face-3 { background: var(--blue); color: var(--white); }
-#loader .face-4 { background: var(--ink); color: var(--yellow); }
-#loader .prism { --t: .46s; --gap: 16ms; }
+#loader .face-1 { background: var(--blue); color: var(--white); }
+#loader .prism { --t: .6s; --gap: 30ms; }
 #loader.open { background: none; pointer-events: none; }
 #loader.open .prism { --t: .6s; --gap: 40ms; }
 

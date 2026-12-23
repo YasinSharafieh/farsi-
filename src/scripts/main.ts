@@ -33,12 +33,10 @@ if (loader) {
   (async () => {
     await Promise.race([document.fonts.ready, wait(2500)]);
     loader.classList.add('ready');
-    for (let k = 1; k <= 4; k++) {
-      await wait(k === 1 ? 800 : k === 4 ? 1350 : 950);
-      if (done) return;
-      flip(prism, k);
-    }
-    await wait(1100);
+    await wait(1700);
+    if (done) return;
+    flip(prism, 1);
+    await wait(2400);
     open();
   })();
 }

@@ -12,7 +12,10 @@ const heroFaces = [
   `<div class="ad ad-how"><strong><em>چگونه گفتن</em><br>به‌اندازهٔ چه گفتن<br>مهم است.</strong></div>`,
   `<div class="ad ad-why"><strong>چرا بعضی جمله‌ها<br>در ذهن می‌مانند؟</strong></div>`,
 ];
-const loadFaces = ['محمد', 'یاسین', 'شرفیه', 'شما را<br>به دیدن<br>این سایت', 'دعوت<br>می‌کند'].map((w) => `<div class="load-word">${w}</div>`);
+const loadFaces = [
+  '<span>محمد</span> <span>یاسین</span> <span>شرفیه</span>',
+  '<span>شما را</span> <span>به دیدن</span> <span>این سایت</span> <em>دعوت می‌کند</em>',
+].map((w) => `<div class="load-word"><p>${w}</p></div>`);
 const wc = (t: string) => t.split(/\s+/).filter(Boolean).length;
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 const T = Object.fromEntries(c.techniques.map((t) => [t.id, t]));
