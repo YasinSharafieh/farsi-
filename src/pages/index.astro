@@ -150,7 +150,7 @@ const chap = c.chapters;
 
       <section id="s4" class="wrap split">
         <Head no="۴" title="روش پژوهش" />
-        <div class="prose"><p>{c.method}</p></div>
+        <div class="prose">{c.method.map((p) => <p>{p}</p>)}</div>
       </section>
     </div>
 
@@ -369,7 +369,7 @@ const chap = c.chapters;
       </figure>
       <section id="s13" class="wrap split">
         <Head no="۱۳" title="بحث و بررسی" />
-        <div class="prose">{c.discussion.map((p) => <p>{p}</p>)}</div>
+        <div class="prose">{c.discussion.map((p) => <p set:html={p} />)}</div>
       </section>
       <section id="s14" class="wrap">
         <div class="split">
@@ -383,6 +383,7 @@ const chap = c.chapters;
         <div class="refs">
           <h4>کتاب‌ها و مقاله‌های فارسی</h4><ul>{c.refsFa.map((r) => <li set:html={r} />)}</ul>
           <h4>پایگاه‌های اینترنتی</h4><ul>{c.refsWeb.map((r) => <li set:html={r} />)}</ul>
+          <h4>منابع شعارهای واقعی</h4><ul>{c.refsAds.map((r) => <li set:html={r} />)}</ul>
           <h4>منابع لاتین</h4><ul dir="ltr" lang="en">{c.refsEn.map((r) => <li set:html={r} />)}</ul>
         </div>
       </section>

@@ -333,6 +333,7 @@ main #s7 { padding-bottom: 0; }
 .real:nth-child(2) .s-ad { background: var(--red); color: var(--white); border-color: var(--red); }
 .real:nth-child(3) .s-ad { background: var(--yellow); border-color: var(--yellow); }
 .real:nth-child(4) .s-ad { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.real:nth-child(5) .s-ad { background: var(--ink); color: var(--yellow); }
 .real:nth-child(-n + 2) mark, .real:nth-child(4) mark { border-color: var(--yellow); }
 .samples li > div { padding: 14px 2px 0; line-height: 1.9; }
 .s-dev { font-weight: 800; display: flex; justify-content: space-between; gap: 12px; }
@@ -434,9 +435,8 @@ main .quiz { background: var(--blue); color: var(--white); }
 }
 
 /* ---------- اندازه‌های کوچک‌تر ---------- */
-@media (min-width: 1001px) {
-  .samples li:last-child { grid-column: 1 / -1; flex-direction: row; gap: 28px; align-items: center; }
-  .samples li:last-child .s-ad { flex: 0 0 calc((100% - 56px) / 3); }
+@media (min-width: 641px) {
+  .samples .real:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 1000px) {
   .bar-full, .bar nav a { display: none; }

@@ -6,7 +6,7 @@ import * as c from '../data/content';
   <header class="p-bar"><a href="/">بازگشت به سایت</a><a class="btn btn-y" href="/maqale.pdf" download>دریافت PDF</a></header>
   <main class="paper">
     <header class="p-head">
-      <p>{c.meta.university}</p>
+      <p>{c.meta.university}، {c.meta.faculty}</p>
       <h1>{c.meta.title}</h1>
       <p class="p-sub">{c.meta.subtitle}</p>
       <p class="p-meta"><span>درس: {c.meta.course}</span><i> | </i><span>دانشجو: {c.meta.student} (رشتهٔ {c.meta.major})</span><br /><span>استاد: {c.meta.teacher}</span><i> | </i><span>{c.meta.term}</span></p>
@@ -15,7 +15,7 @@ import * as c from '../data/content';
     <h2>۱. مقدمه</h2>{c.intro.map((p) => <p set:html={p} />)}
     <h2>۲. بیان مسئله</h2><p>{c.problem} پرسش محوری این پژوهش آن است که {c.question}</p>
     <h2>۳. اهداف پژوهش</h2><p>{c.goalMain} اهداف فرعی عبارت‌اند از:</p><ol>{c.goals.map((g, i) => <li>{g}{i < c.goals.length - 1 ? '؛' : '.'}</li>)}</ol>
-    <h2>۴. روش پژوهش</h2><p>{c.method}</p>
+    <h2>۴. روش پژوهش</h2>{c.method.map((p) => <p>{p}</p>)}
     <h2>۵. تبلیغات چیست؟</h2>{c.whatIs.map((p) => <p set:html={p} />)}
     <h2>۶. مفهوم اقناع و پیوند آن با بلاغت</h2><p set:html={c.persuasion} />
     <ul>{c.appeals.map((a) => <li><b>{a.fa} ({a.role}):</b> {a.desc}؛ «{a.ex}».</li>)}</ul><p>{c.persuasionEnd}</p>
@@ -40,11 +40,12 @@ import * as c from '../data/content';
     <p class="p-note">منبع داده‌ها: قایدی، ۱۳۹۰. برخی شیوه‌ها برای خوانایی نیامده‌اند.</p>
     <h2>۱۱. زبان تبلیغات، فرهنگ و جامعه</h2>{c.culture.map((p) => <p set:html={p} />)}
     <h2>۱۲. پیامدهای مثبت و منفی</h2><p>{c.effects.lead} {c.effects.good} اما {c.effects.bad}</p><p>{c.effects.end} سعدی قرن‌ها پیش همین هشدار را در یک جمله گنجانده است: «مشک آن است که ببوید، نه آنکه عطار بگوید» (گلستان، باب هشتم).</p>
-    <h2>۱۳. بحث و بررسی</h2>{c.discussion.map((p) => <p>{p}</p>)}
+    <h2>۱۳. بحث و بررسی</h2>{c.discussion.map((p) => <p set:html={p} />)}
     <h2>۱۴. نتیجه‌گیری</h2><p>{c.conclusionLead}</p><ol>{c.conclusions.map(([, p]) => <li>{p}</li>)}</ol>
     <h2>۱۵. منابع و مآخذ</h2>
     <h3>کتاب‌ها و مقاله‌های فارسی</h3><ul class="p-refs">{c.refsFa.map((r) => <li set:html={r} />)}</ul>
     <h3>پایگاه‌های اینترنتی</h3><ul class="p-refs">{c.refsWeb.map((r) => <li set:html={r} />)}</ul>
+    <h3>منابع شعارهای واقعی</h3><ul class="p-refs">{c.refsAds.map((r) => <li set:html={r} />)}</ul>
     <h3>منابع لاتین</h3><ul class="p-refs" dir="ltr" lang="en">{c.refsEn.map((r) => <li set:html={r} />)}</ul>
   </main>
 </Base>
