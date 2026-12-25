@@ -115,7 +115,7 @@ const chap = c.chapters;
       <nav class="map wrap" aria-label="نقشهٔ پژوهش">
         {chap.map((ch) => (
           <a href={`#${ch.id === 'aghaz' ? 's1' : ch.id}`}>
-            <strong>{ch.title}</strong><span>{ch.line}</span>
+            <strong>{ch.title}</strong>{ch.line && <span>{ch.line}</span>}
           </a>
         ))}
       </nav>
@@ -181,7 +181,7 @@ const chap = c.chapters;
 
     <!-- فصل سوم -->
     <div class="chapter" id="shegerd" data-ch>
-      <div class="opener op-ink"><div class="wrap"><h2>شگردها</h2><p>{chap[2].line}</p></div></div>
+      <div class="opener op-ink"><div class="wrap"><h2>شگردها</h2>{chap[2].line && <p>{chap[2].line}</p>}</div></div>
       <section id="s7">
         <div class="wrap s7-intro">
           <Head no="۷" title="مهم‌ترین شگردهای زبانی و ادبی در تبلیغات" />
