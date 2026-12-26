@@ -19,7 +19,7 @@ f.flavor = 'woff2'; f.save('src/fonts/lalezar-fa.woff2')
 
 src = open('src/data/content.ts').read()
 lines = [x for m in re.findall(r"verse: \[(.*?)\], poet", src) for x in re.findall(r"'([^']+)'", m)]
-lines += ['مشک آن است که ببوید،', 'نه آنکه عطار بگوید']
+lines += ['مشک آن است که خود ببوید،', 'نه آنکه عطار بگوید']
 g = TTFont(N + 'gulzar/files/gulzar-arabic-400-normal.woff2'); b = io.BytesIO(); g.flavor = None; g.save(b)
 font = hb.Font(hb.Face(b.getvalue())); gs = g.getGlyphSet(); order = g.getGlyphOrder(); out = {}; S = .3
 for t in lines:

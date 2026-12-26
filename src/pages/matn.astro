@@ -39,7 +39,7 @@ import * as c from '../data/content';
     <table class="p-freq"><thead><tr><th>شیوه</th><th>سهم (درصد)</th></tr></thead><tbody>{c.freq.map(([l, , f]) => <tr><td>{l}</td><td>{f}</td></tr>)}</tbody></table>
     <p class="p-note">منبع داده‌ها: قایدی، ۱۳۹۰. برخی شیوه‌ها برای خوانایی نیامده‌اند.</p>
     <h2>۱۱. زبان تبلیغات، فرهنگ و جامعه</h2>{c.culture.map((p) => <p set:html={p} />)}
-    <h2>۱۲. پیامدهای مثبت و منفی</h2><p>{c.effects.lead} {c.effects.good} اما {c.effects.bad}</p><p>{c.effects.end} سعدی قرن‌ها پیش همین هشدار را در یک جمله گنجانده است: «مشک آن است که ببوید، نه آنکه عطار بگوید» (گلستان، باب هشتم).</p>
+    <h2>۱۲. پیامدهای مثبت و منفی</h2><p>{c.effects.lead} {c.effects.good} اما {c.effects.bad}</p><p>{c.effects.end} سعدی قرن‌ها پیش همین هشدار را در یک جمله گنجانده است: «مشک آن است که خود ببوید، نه آنکه عطار بگوید» (گلستان، باب هشتم).</p>
     <h2>۱۳. بحث و بررسی</h2>{c.discussion.map((p) => <p set:html={p} />)}
     <h2>۱۴. نتیجه‌گیری</h2><p>{c.conclusionLead}</p><ol>{c.conclusions.map(([, p]) => <li>{p}</li>)}</ol>
     <h2>۱۵. منابع و مآخذ</h2>
